@@ -7,14 +7,20 @@ namespace Mastery.Controllers;
 [ApiController]
 public class HomeController(GroqService service) : ControllerBase
 {
-    [HttpGet]
-    public async Task<IActionResult> home(CancellationToken cancellationToken)
+    [HttpPost]
+    public async Task<IActionResult> home
+    (
+        [FromBody] AiReq req,
+        CancellationToken cancellationToken
+    )
     {
         var result = service.GenerateAsync(
-            "Hello!",
+            req.message,
             cancellationToken
         );
 
         return Ok( new { message = result.Result } );
     }
 }
+
+public record AiReq(string message);

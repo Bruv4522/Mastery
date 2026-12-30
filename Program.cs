@@ -1,4 +1,7 @@
 using Mastery.Services;
+using DotNetEnv;
+
+Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,7 +18,7 @@ builder.Services.AddHttpClient<GroqService>(client =>
 
     client.DefaultRequestHeaders.Add(
         "Authorization",
-        $"Bearer {builder.Configuration["Groq:ApiKey"]}");
+        $"Bearer {builder.Configuration["GROQ_API_KEY"]}");
 });
 
 var app = builder.Build();
