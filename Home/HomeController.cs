@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Mastery.Services;
 
-namespace Mastery.Controllers;
+namespace Mastery.Home;
 
 [Route("")]
 [ApiController]
