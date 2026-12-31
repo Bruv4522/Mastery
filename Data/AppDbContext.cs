@@ -7,4 +7,3 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<TopicT> Topics => Set<TopicT>();
 }
-

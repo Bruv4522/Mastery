@@ -1,4 +1,6 @@
 using Mastery.Services;
+using Mastery.Data;
+using Microsoft.EntityFrameworkCore;
 using DotNetEnv;
 
 Env.Load();
@@ -20,6 +22,14 @@ builder.Services.AddHttpClient<GroqService>(client =>
         "Authorization",
         $"Bearer {builder.Configuration["GROQ_API_KEY"]}");
 });
+
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+// 3. Register AppDbContext with Npgsql
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(connectionString));
+
 
 var app = builder.Build();
 
