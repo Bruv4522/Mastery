@@ -22,6 +22,23 @@ namespace Mastery.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Mastery.Subject.SubjectT", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Subjects");
+                });
+
             modelBuilder.Entity("Mastery.Topic.TopicT", b =>
                 {
                     b.Property<int>("Id")
@@ -45,9 +62,25 @@ namespace Mastery.Migrations
                         .IsRequired()
                         .HasColumnType("text[]");
 
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("SubjectId");
+
                     b.ToTable("Topics");
+                });
+
+            modelBuilder.Entity("Mastery.Topic.TopicT", b =>
+                {
+                    b.HasOne("Mastery.Subject.SubjectT", "subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("subject");
                 });
 #pragma warning restore 612, 618
         }
